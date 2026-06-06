@@ -3,73 +3,796 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>Ahsan Khan - Mini App</title>
+  <title>Ahsan Khan - Advanced Mini App Suite</title>
 
   <style>
-    body {
+    * {
       margin: 0;
-      font-family: Arial, sans-serif;
-      background: linear-gradient(135deg, #4facfe, #00f2fe);
-      height: 100vh;
-      display: flex;
-      justify-content: center;
-      align-items: center;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      min-height: 100vh;
       color: white;
     }
 
-    .card {
-      background: rgba(0,0,0,0.3);
-      padding: 30px;
-      border-radius: 15px;
-      text-align: center;
-      box-shadow: 0 10px 30px rgba(0,0,0,0.3);
-      width: 300px;
+    /* Navbar */
+    .navbar {
+      background: rgba(0, 0, 0, 0.3);
+      backdrop-filter: blur(10px);
+      padding: 15px 30px;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 15px;
     }
 
-    h1 {
-      margin-bottom: 10px;
+    .logo {
+      font-size: 24px;
+      font-weight: bold;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .logo span {
+      background: rgba(255, 255, 255, 0.2);
+      padding: 5px 12px;
+      border-radius: 20px;
+      font-size: 14px;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .nav-links a {
+      color: white;
+      text-decoration: none;
+      padding: 8px 16px;
+      border-radius: 20px;
+      transition: all 0.3s;
+      cursor: pointer;
+    }
+
+    .nav-links a:hover {
+      background: rgba(255, 255, 255, 0.2);
+      transform: translateY(-2px);
+    }
+
+    /* Hero Section */
+    .hero {
+      text-align: center;
+      padding: 80px 20px;
+      background: rgba(0, 0, 0, 0.2);
+    }
+
+    .hero h1 {
+      font-size: 48px;
+      margin-bottom: 20px;
+      animation: fadeInUp 1s ease;
+    }
+
+    .hero p {
+      font-size: 20px;
+      opacity: 0.9;
+      animation: fadeInUp 1s ease 0.2s both;
+    }
+
+    /* Container */
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 40px 20px;
+    }
+
+    /* Section Styles */
+    .section {
+      background: rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(10px);
+      border-radius: 20px;
+      padding: 30px;
+      margin-bottom: 40px;
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+
+    .section:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+    }
+
+    .section-title {
+      font-size: 28px;
+      margin-bottom: 20px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      border-bottom: 2px solid rgba(255, 255, 255, 0.3);
+      padding-bottom: 10px;
+    }
+
+    /* Grid Layout */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 30px;
+    }
+
+    /* Cards */
+    .feature-card {
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 15px;
+      padding: 25px;
+      text-align: center;
+      transition: all 0.3s;
+    }
+
+    .feature-card:hover {
+      background: rgba(255, 255, 255, 0.2);
+      transform: scale(1.02);
+    }
+
+    .feature-icon {
+      font-size: 48px;
+      margin-bottom: 15px;
+    }
+
+    .feature-card h3 {
+      margin-bottom: 15px;
+    }
+
+    /* Input Groups */
+    .input-group {
+      margin: 15px 0;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      padding: 12px;
+      border: none;
+      border-radius: 10px;
+      font-size: 16px;
+      background: rgba(255, 255, 255, 0.9);
+      transition: all 0.3s;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.5);
+      transform: scale(1.01);
     }
 
     button {
-      margin-top: 15px;
-      padding: 10px 20px;
+      background: linear-gradient(135deg, #667eea, #764ba2);
+      color: white;
       border: none;
-      border-radius: 8px;
+      padding: 12px 24px;
+      border-radius: 10px;
+      font-size: 16px;
       cursor: pointer;
-      background: white;
-      color: black;
+      transition: all 0.3s;
+      margin-top: 10px;
       font-weight: bold;
     }
 
-    #result {
+    button:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+    }
+
+    .result-box {
       margin-top: 15px;
-      font-size: 20px;
+      padding: 15px;
+      background: rgba(0, 0, 0, 0.3);
+      border-radius: 10px;
+      font-size: 18px;
+      word-wrap: break-word;
+    }
+
+    /* Todo List */
+    .todo-list {
+      list-style: none;
+      margin-top: 15px;
+    }
+
+    .todo-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px;
+      background: rgba(255, 255, 255, 0.1);
+      margin: 5px 0;
+      border-radius: 8px;
+    }
+
+    .todo-item.completed span {
+      text-decoration: line-through;
+      opacity: 0.6;
+    }
+
+    .todo-actions button {
+      padding: 5px 10px;
+      margin-left: 5px;
+      font-size: 12px;
+    }
+
+    /* Counter */
+    .counter-display {
+      font-size: 48px;
+      font-weight: bold;
+      text-align: center;
+      margin: 20px 0;
+    }
+
+    .counter-buttons {
+      display: flex;
+      gap: 10px;
+      justify-content: center;
+    }
+
+    /* Weather Widget */
+    .weather-widget {
+      text-align: center;
+    }
+
+    .temp {
+      font-size: 48px;
+      font-weight: bold;
+    }
+
+    /* Quiz Section */
+    .quiz-option {
+      display: block;
+      width: 100%;
+      padding: 12px;
+      margin: 10px 0;
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 10px;
+      cursor: pointer;
+      transition: all 0.3s;
+    }
+
+    .quiz-option:hover {
+      background: rgba(255, 255, 255, 0.3);
+      transform: translateX(5px);
+    }
+
+    /* Footer */
+    .footer {
+      background: rgba(0, 0, 0, 0.3);
+      text-align: center;
+      padding: 30px;
+      margin-top: 40px;
+    }
+
+    /* Animations */
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* Scrollbar */
+    ::-webkit-scrollbar {
+      width: 10px;
+    }
+
+    ::-webkit-scrollbar-track {
+      background: rgba(0, 0, 0, 0.2);
+    }
+
+    ::-webkit-scrollbar-thumb {
+      background: rgba(255, 255, 255, 0.5);
+      border-radius: 5px;
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      .navbar {
+        flex-direction: column;
+        text-align: center;
+      }
+      
+      .hero h1 {
+        font-size: 32px;
+      }
+      
+      .section-title {
+        font-size: 24px;
+      }
     }
   </style>
 </head>
 
 <body>
+  <!-- Navbar -->
+  <div class="navbar">
+    <div class="logo">
+      🚀 Ahsan Khan
+      <span>Mini App Suite</span>
+    </div>
+    <div class="nav-links">
+      <a onclick="scrollToSection('home')">Home</a>
+      <a onclick="scrollToSection('features')">Features</a>
+      <a onclick="scrollToSection('tools')">Tools</a>
+      <a onclick="scrollToSection('games')">Games</a>
+    </div>
+  </div>
 
-  <div class="card">
-    <h1>Ahsan Khan</h1>
-    <p>Even / Odd Checker</p>
+  <!-- Hero Section -->
+  <div class="hero" id="home">
+    <h1>Welcome to Ahsan Khan's App Suite</h1>
+    <p>Your all-in-one mini application hub | 10+ Interactive Tools</p>
+  </div>
 
-    <button onclick="checkNumber()">Check Number (43)</button>
+  <div class="container">
+    <!-- Even/Odd Checker -->
+    <div class="section" id="features">
+      <h2 class="section-title">
+        <span>🔢</span> Even / Odd Number Checker
+      </h2>
+      <div class="grid-2">
+        <div class="feature-card">
+          <div class="feature-icon">🔍</div>
+          <h3>Check Any Number</h3>
+          <div class="input-group">
+            <input type="number" id="numberInput" placeholder="Enter a number" value="43">
+          </div>
+          <button onclick="checkEvenOdd()">Check Number</button>
+          <div class="result-box" id="evenOddResult">Click check to see result</div>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">📊</div>
+          <h3>Number Properties</h3>
+          <div class="result-box" id="numberProperties">Enter a number to see properties</div>
+        </div>
+      </div>
+    </div>
 
-    <div id="result"></div>
+    <!-- Calculator & Counter -->
+    <div class="section" id="tools">
+      <h2 class="section-title">
+        <span>🧮</span> Calculator & Counter
+      </h2>
+      <div class="grid-2">
+        <div class="feature-card">
+          <h3>Simple Calculator</h3>
+          <div class="input-group">
+            <input type="number" id="calcNum1" placeholder="First number">
+          </div>
+          <div class="input-group">
+            <input type="number" id="calcNum2" placeholder="Second number">
+          </div>
+          <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+            <button onclick="calculate('add')">➕ Add</button>
+            <button onclick="calculate('subtract')">➖ Subtract</button>
+            <button onclick="calculate('multiply')">✖️ Multiply</button>
+            <button onclick="calculate('divide')">➗ Divide</button>
+          </div>
+          <div class="result-box" id="calcResult">Result will appear here</div>
+        </div>
+
+        <div class="feature-card">
+          <h3>Interactive Counter</h3>
+          <div class="counter-display" id="counterValue">0</div>
+          <div class="counter-buttons">
+            <button onclick="updateCounter(-10)">-10</button>
+            <button onclick="updateCounter(-1)">-1</button>
+            <button onclick="updateCounter(1)">+1</button>
+            <button onclick="updateCounter(10)">+10</button>
+            <button onclick="resetCounter()">Reset</button>
+          </div>
+          <div class="result-box" id="counterMessage">Click to change counter</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Todo List -->
+    <div class="section">
+      <h2 class="section-title">
+        <span>✅</span> Task Manager (To-Do List)
+      </h2>
+      <div class="grid-2">
+        <div class="feature-card">
+          <h3>Add New Task</h3>
+          <div class="input-group">
+            <input type="text" id="taskInput" placeholder="Enter a task...">
+          </div>
+          <button onclick="addTask()">➕ Add Task</button>
+        </div>
+        <div class="feature-card">
+          <h3>Your Tasks</h3>
+          <ul class="todo-list" id="todoList">
+            <li>No tasks yet. Add one above!</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- Color & Text Tools -->
+    <div class="section">
+      <h2 class="section-title">
+        <span>🎨</span> Text & Color Tools
+      </h2>
+      <div class="grid-2">
+        <div class="feature-card">
+          <h3>Text Reverser</h3>
+          <div class="input-group">
+            <textarea id="textInput" rows="3" placeholder="Enter text to reverse..."></textarea>
+          </div>
+          <button onclick="reverseText()">Reverse Text</button>
+          <div class="result-box" id="reversedText">Reversed text will appear here</div>
+        </div>
+        <div class="feature-card">
+          <h3>Random Color Generator</h3>
+          <button onclick="generateRandomColor()">Generate Random Color</button>
+          <div class="result-box" id="colorResult" style="transition: all 0.3s;">
+            Click to generate random color
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Quiz Game -->
+    <div class="section" id="games">
+      <h2 class="section-title">
+        <span>🎮</span> Quiz Game
+      </h2>
+      <div class="feature-card">
+        <h3 id="quizQuestion">What is the capital of France?</h3>
+        <div id="quizOptions"></div>
+        <div class="result-box" id="quizResult"></div>
+        <button onclick="nextQuestion()">Next Question ➡️</button>
+        <div class="result-box" id="quizScore">Score: 0 / 0</div>
+      </div>
+    </div>
+
+    <!-- Random Facts -->
+    <div class="section">
+      <h2 class="section-title">
+        <span>💡</span> Random Facts
+      </h2>
+      <div class="feature-card">
+        <button onclick="showRandomFact()">Show Random Fact</button>
+        <div class="result-box" id="factResult">Click to learn something new!</div>
+      </div>
+    </div>
+
+    <!-- Age Calculator -->
+    <div class="section">
+      <h2 class="section-title">
+        <span>📅</span> Age Calculator
+      </h2>
+      <div class="feature-card">
+        <div class="input-group">
+          <input type="date" id="birthDate">
+        </div>
+        <button onclick="calculateAge()">Calculate Age</button>
+        <div class="result-box" id="ageResult">Enter your birthdate to calculate age</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <div class="footer">
+    <p>Ahsan Khan's Mini App Suite | Created with ❤️ | All-in-One Application</p>
+    <p style="margin-top: 10px; font-size: 14px;">10+ Features | Fully Interactive | Scroll to Explore</p>
   </div>
 
   <script>
-    function checkNumber() {
-      let num = 43;
-
-      if (num % 2 === 0) {
-        document.getElementById("result").innerText = "Even Number";
+    // ==================== Even/Odd Checker ====================
+    function checkEvenOdd() {
+      let num = parseInt(document.getElementById("numberInput").value);
+      let result = document.getElementById("evenOddResult");
+      let properties = document.getElementById("numberProperties");
+      
+      if (isNaN(num)) {
+        result.innerHTML = "❌ Please enter a valid number";
+        return;
+      }
+      
+      let parity = num % 2 === 0 ? "Even" : "Odd";
+      result.innerHTML = `🎯 ${num} is <strong>${parity}</strong> Number`;
+      
+      // Number properties
+      properties.innerHTML = `
+        <strong>Properties of ${num}:</strong><br>
+        • Even: ${num % 2 === 0 ? 'Yes' : 'No'}<br>
+        • Positive: ${num > 0 ? 'Yes' : num < 0 ? 'No' : 'Zero'}<br>
+        • Prime: ${isPrime(num) ? 'Yes' : 'No'}<br>
+        • Square: ${Math.sqrt(num) % 1 === 0 ? 'Yes' : 'No'}
+      `;
+    }
+    
+    function isPrime(num) {
+      if (num <= 1) return false;
+      for (let i = 2; i <= Math.sqrt(num); i++) {
+        if (num % i === 0) return false;
+      }
+      return true;
+    }
+    
+    // ==================== Calculator ====================
+    function calculate(operation) {
+      let num1 = parseFloat(document.getElementById("calcNum1").value);
+      let num2 = parseFloat(document.getElementById("calcNum2").value);
+      let result = document.getElementById("calcResult");
+      
+      if (isNaN(num1) || isNaN(num2)) {
+        result.innerHTML = "❌ Please enter both numbers";
+        return;
+      }
+      
+      let answer;
+      let symbol;
+      switch(operation) {
+        case 'add':
+          answer = num1 + num2;
+          symbol = '+';
+          break;
+        case 'subtract':
+          answer = num1 - num2;
+          symbol = '-';
+          break;
+        case 'multiply':
+          answer = num1 * num2;
+          symbol = '×';
+          break;
+        case 'divide':
+          if (num2 === 0) {
+            result.innerHTML = "❌ Cannot divide by zero!";
+            return;
+          }
+          answer = num1 / num2;
+          symbol = '÷';
+          break;
+      }
+      
+      result.innerHTML = `📐 ${num1} ${symbol} ${num2} = <strong>${answer.toFixed(2)}</strong>`;
+    }
+    
+    // ==================== Counter ====================
+    let counter = 0;
+    
+    function updateCounter(value) {
+      counter += value;
+      document.getElementById("counterValue").innerHTML = counter;
+      let message = document.getElementById("counterMessage");
+      
+      if (counter > 0) message.innerHTML = "🎉 Positive territory!";
+      else if (counter < 0) message.innerHTML = "📉 Negative territory...";
+      else message.innerHTML = "✨ Back to zero!";
+    }
+    
+    function resetCounter() {
+      counter = 0;
+      document.getElementById("counterValue").innerHTML = counter;
+      document.getElementById("counterMessage").innerHTML = "Counter has been reset!";
+    }
+    
+    // ==================== Todo List ====================
+    let tasks = [];
+    
+    function addTask() {
+      let taskInput = document.getElementById("taskInput");
+      let taskText = taskInput.value.trim();
+      
+      if (taskText === "") {
+        alert("Please enter a task!");
+        return;
+      }
+      
+      tasks.push({ text: taskText, completed: false });
+      taskInput.value = "";
+      renderTasks();
+    }
+    
+    function toggleTask(index) {
+      tasks[index].completed = !tasks[index].completed;
+      renderTasks();
+    }
+    
+    function deleteTask(index) {
+      tasks.splice(index, 1);
+      renderTasks();
+    }
+    
+    function renderTasks() {
+      let todoList = document.getElementById("todoList");
+      
+      if (tasks.length === 0) {
+        todoList.innerHTML = '<li>No tasks yet. Add one above!</li>';
+        return;
+      }
+      
+      todoList.innerHTML = tasks.map((task, index) => `
+        <li class="todo-item ${task.completed ? 'completed' : ''}">
+          <span onclick="toggleTask(${index})" style="cursor: pointer; flex: 1;">
+            ${task.completed ? '✅' : '⬜'} ${escapeHtml(task.text)}
+          </span>
+          <div class="todo-actions">
+            <button onclick="deleteTask(${index})">🗑️</button>
+          </div>
+        </li>
+      `).join('');
+    }
+    
+    // ==================== Text Tools ====================
+    function reverseText() {
+      let text = document.getElementById("textInput").value;
+      let reversed = text.split('').reverse().join('');
+      document.getElementById("reversedText").innerHTML = `🔄 Reversed: "<strong>${reversed || 'Nothing to reverse'}</strong>"`;
+    }
+    
+    function generateRandomColor() {
+      let randomColor = '#' + Math.floor(Math.random()*16777215).toString(16);
+      document.getElementById("colorResult").innerHTML = `🎨 Generated Color: <strong style="color: ${randomColor};">${randomColor}</strong>`;
+      document.getElementById("colorResult").style.backgroundColor = randomColor;
+      document.getElementById("colorResult").style.color = '#fff';
+    }
+    
+    // ==================== Quiz Game ====================
+    let currentQuestion = 0;
+    let score = 0;
+    let answered = false;
+    
+    const quizQuestions = [
+      {
+        question: "What is the capital of France?",
+        options: ["London", "Berlin", "Paris", "Madrid"],
+        correct: 2
+      },
+      {
+        question: "Which planet is known as the Red Planet?",
+        options: ["Mars", "Jupiter", "Venus", "Saturn"],
+        correct: 0
+      },
+      {
+        question: "Who painted the Mona Lisa?",
+        options: ["Van Gogh", "Picasso", "Da Vinci", "Rembrandt"],
+        correct: 2
+      },
+      {
+        question: "What is the largest ocean on Earth?",
+        options: ["Atlantic", "Indian", "Arctic", "Pacific"],
+        correct: 3
+      },
+      {
+        question: "What is the square root of 144?",
+        options: ["10", "11", "12", "13"],
+        correct: 2
+      }
+    ];
+    
+    function loadQuestion() {
+      let q = quizQuestions[currentQuestion];
+      document.getElementById("quizQuestion").innerHTML = q.question;
+      
+      let optionsHtml = '';
+      q.options.forEach((option, index) => {
+        optionsHtml += `<div class="quiz-option" onclick="checkAnswer(${index})">${index + 1}. ${option}</div>`;
+      });
+      document.getElementById("quizOptions").innerHTML = optionsHtml;
+      document.getElementById("quizResult").innerHTML = "";
+      answered = false;
+      updateScoreDisplay();
+    }
+    
+    function checkAnswer(selected) {
+      if (answered) return;
+      answered = true;
+      
+      let q = quizQuestions[currentQuestion];
+      if (selected === q.correct) {
+        score++;
+        document.getElementById("quizResult").innerHTML = "✅ Correct! Well done!";
+        document.getElementById("quizResult").style.color = "#90EE90";
       } else {
-        document.getElementById("result").innerText = "Odd Number";
+        document.getElementById("quizResult").innerHTML = `❌ Wrong! The correct answer was: ${q.options[q.correct]}`;
+        document.getElementById("quizResult").style.color = "#FFB6C1";
+      }
+      updateScoreDisplay();
+    }
+    
+    function nextQuestion() {
+      if (!answered && currentQuestion < quizQuestions.length - 1) {
+        alert("Please answer the current question first!");
+        return;
+      }
+      
+      if (currentQuestion < quizQuestions.length - 1) {
+        currentQuestion++;
+        loadQuestion();
+      } else {
+        let finalMessage = `🎉 Quiz Complete! Final Score: ${score}/${quizQuestions.length}`;
+        if (score === quizQuestions.length) {
+          finalMessage += " 🏆 Perfect Score!";
+        }
+        alert(finalMessage);
+        resetQuiz();
       }
     }
+    
+    function resetQuiz() {
+      currentQuestion = 0;
+      score = 0;
+      answered = false;
+      loadQuestion();
+    }
+    
+    function updateScoreDisplay() {
+      document.getElementById("quizScore").innerHTML = `Score: ${score} / ${quizQuestions.length}`;
+    }
+    
+    // ==================== Random Facts ====================
+    const facts = [
+      "Honey never spoils. Archaeologists found 3000-year-old honey in Egyptian tombs!",
+      "A day on Venus is longer than a year on Venus.",
+      "Octopuses have three hearts.",
+      "Bananas are berries, but strawberries aren't!",
+      "The Eiffel Tower can grow taller in summer due to thermal expansion.",
+      "A group of flamingos is called a 'flamboyance'.",
+      "The shortest war in history lasted only 38 minutes.",
+      "You can't hum while holding your nose closed."
+    ];
+    
+    function showRandomFact() {
+      let randomFact = facts[Math.floor(Math.random() * facts.length)];
+      document.getElementById("factResult").innerHTML = `💡 ${randomFact}`;
+    }
+    
+    // ==================== Age Calculator ====================
+    function calculateAge() {
+      let birthDate = new Date(document.getElementById("birthDate").value);
+      let today = new Date();
+      
+      if (!birthDate || isNaN(birthDate)) {
+        document.getElementById("ageResult").innerHTML = "❌ Please select a valid birthdate";
+        return;
+      }
+      
+      let age = today.getFullYear() - birthDate.getFullYear();
+      let monthDiff = today.getMonth() - birthDate.getMonth();
+      
+      if (monthDiff < 0 || (monthDiff === 0 && today.getDate() < birthDate.getDate())) {
+        age--;
+      }
+      
+      document.getElementById("ageResult").innerHTML = `🎂 You are <strong>${age}</strong> years old!`;
+    }
+    
+    // ==================== Helper Functions ====================
+    function scrollToSection(sectionId) {
+      document.getElementById(sectionId).scrollIntoView({ behavior: 'smooth' });
+    }
+    
+    function escapeHtml(text) {
+      const div = document.createElement('div');
+      div.textContent = text;
+      return div.innerHTML;
+    }
+    
+    // ==================== Initialize ====================
+    checkEvenOdd();
+    loadQuestion();
+    setInterval(() => {
+      // Auto-update time in console
+      console.log("App is running smoothly!");
+    }, 60000);
   </script>
-
 </body>
 </html>
